@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Freezing Vision scientific project banner" width="100%">
+</p>
+
 <h1 align="center">Freezing Vision</h1>
 <p align="center"><strong>AI-Driven Behavioral Freezing Analysis</strong></p>
 <p align="center">Computer Vision · Behavioral Neuroscience · Deep Learning</p>
@@ -51,6 +55,18 @@ Freezing percentages are calculated relative to valid measured time, not automat
 ## Software Interface
 
 The desktop application includes video playback with segmentation overlays, a binary mask preview, behavioral-state indicators, a temporal event display, movement traces and per-minute summaries. These elements support monitoring and review of the processing workflow.
+
+<p align="center">
+  <img src="assets/freezing-interface-verification.png" alt="Freezing Vision candidate immobility verification with body mask" width="100%">
+</p>
+
+*Candidate verification state. Research values and configuration thresholds are obscured.*
+
+<p align="center">
+  <img src="assets/freezing-interface-movement.png" alt="Freezing Vision movement state with body segmentation overlay" width="100%">
+</p>
+
+*Movement state. Screenshots demonstrate the interface, not validated behavioral results.*
 
 ## Scientific Validation Status
 
