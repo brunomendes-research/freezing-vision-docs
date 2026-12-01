@@ -1,20 +1,27 @@
 # Computational Architecture
 
-Freezing Vision integrates local video analysis and behavioral research reporting within a desktop application.
+Freezing Vision is a local desktop application for recorded mouse video analysis. The documented v1.0.0 architecture integrates video input, manual region-of-interest selection, segmentation, temporal analysis, episode classification and reporting.
 
 | Component | Responsibility |
 | --- | --- |
-| Video input and ROI | Load the recording and define the analysis region |
-| Segmentation | Estimate the central body region of the mouse |
-| Mask processing | Assess mask validity and prepare temporal measurements |
-| Motion analysis | Estimate centroid velocity and changes in mask overlap |
-| Episode engine | Evaluate candidate immobility and temporal continuity |
-| Desktop interface | Display overlays, binary masks, timelines and summaries |
-| Reporting | Record observations, events, quality diagnostics and execution metadata |
+| Video input and ROI | Define the recording and analysis region |
+| Segmentation | Estimate a binary mask of the central body region |
+| Mask processing | Check validity and prepare temporal measurements |
+| Temporal analysis | Estimate centroid velocity and mask variation |
+| Episode engine | Evaluate continuity of candidate immobility |
+| Desktop interface | Display masks, movement traces, states and summaries |
+| Reporting | Export events, samples, diagnostics and metadata |
 
-The raw visualization mask and temporally smoothed measurements have different roles. The interface provides monitoring during video processing, but this is not a claim of a guaranteed real-time throughput.
+```mermaid
+flowchart LR
+    A[Video and ROI] --> B[Segmentation]
+    B --> C[Temporal measurements]
+    C --> D[Episode engine]
+    D --> E[Reports]
+    B --> F[Monitoring interface]
+    D --> F
+```
 
-The application is documented for local Windows execution, using Python, PyTorch and PySide6, with optional CUDA acceleration. Performance on other environments has not been independently reproduced in this documentation.
-
+The documented environment uses Python, PyTorch and PySide6 with optional CUDA acceleration. This is a logical architecture, not a description of private implementation interfaces or an installable distribution.
 
 [Back to project overview](../README.md)

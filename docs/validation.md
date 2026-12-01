@@ -1,21 +1,26 @@
-# Scientific Validation
+# Validation and Reproducibility
 
-## Two distinct evaluation objectives
+## Separate evaluation tasks
 
-| Objective | Evidence status |
-| --- | --- |
-| Animal body segmentation | Evaluation on a reserved annotated test subset is documented |
-| Behavioral freezing classification | Formal comparison against qualified human annotations remains pending |
+Animal segmentation has documented internal evaluation on a reserved test subset. The complete behavioral freezing classification has not undergone formal comparison with specialist manual annotations in the documented release.
 
-Segmentation IoU measures mask overlap against reference annotations. It does not measure behavioral classification sensitivity, specificity, episode agreement or session-level freezing error.
+Intersection over union measures spatial mask agreement; it is not a measure of behavioral classification sensitivity, specificity or episode agreement.
 
-The available records do not establish that all annotated samples represent independent animals or that splitting was performed exclusively by animal. Independence and group-aware evaluation require verification of sample provenance.
+Independent animal- or video-level partitioning and cross-laboratory generalization are not established by the available public documentation.
 
-## Further evaluation requirements
+## Research validation priorities
 
-A behavioral validation protocol should define reference annotations, assess agreement between automated and human episode detection, quantify session-level discrepancies and evaluate tracking coverage. Evaluation across animals, recording conditions and protocols should account for dependence between observations.
+- Compare automated episode classifications with qualified human annotations.
+- Evaluate agreement in episode timing, duration and session summaries.
+- Document acquisition conditions and the effect of tracking coverage.
+- Assess generalization using appropriate independent biological and recording units.
 
-No numerical results, independent replication or generalization claims are presented in this public documentation.
+These are proposed evaluation priorities, not completed experiments.
 
+## Traceability
+
+The documented software records execution metadata, configuration information and SHA-256 hashes of video or model artifacts when applicable. Automated tests are documented for temporal episode logic and invalid tracking handling.
+
+The presence of tests and integrity records is not evidence that tests were independently executed here, that experiments were reproduced, or that behavioral validity has been established.
 
 [Back to project overview](../README.md)

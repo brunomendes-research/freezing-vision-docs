@@ -1,20 +1,24 @@
-# Tracking Quality and Researcher Review
+# Quality Control and Tracking
 
-## Valid observations
+Mask validity checks identify unsuitable segmentation outputs before temporal calculations. Missing or invalid detections are distinguished from valid measurements.
 
-The system assesses mask validity before interpreting temporal movement. Missing or unsuitable detections are recorded separately from valid observations. Tracking failure must not be interpreted as immobility.
+- Record invalid tracking intervals separately.
+- Avoid interpreting missing detections as immobility.
+- Require continuous candidate measurements for episode confirmation.
+- Display tracking coverage alongside freezing summaries.
+- Preserve records that support subsequent review.
 
-## Monitoring
+```mermaid
+flowchart TD
+    A[Mask estimate] --> B{Valid detection?}
+    B -->|No| C[Invalid interval]
+    B -->|Yes| D[Movement measurements]
+    D --> E{Candidate criteria met?}
+    E -->|No| F[Movement state]
+    E -->|Yes| G[Temporal confirmation]
+    G --> H[Episode or short candidate]
+```
 
-The interface displays the video overlay, binary mask, motion measurements, current classification state, episode timeline and valid tracking coverage. These components support researcher inspection of the analysis.
-
-## Interpretation of summaries
-
-The denominator of estimated freezing percentage is valid measured time, not necessarily total recording duration. Low tracking coverage can affect interpretation of the percentage and should be reported alongside it.
-
-## Manual review
-
-Episode reports include fields for manual review. Researcher review is distinct from a formal validation study using qualified observers and a predefined annotation protocol.
-
+A valid mask or a computationally confirmed episode does not establish expert agreement. Quality checks address software and measurement conditions rather than independent behavioral validity.
 
 [Back to project overview](../README.md)

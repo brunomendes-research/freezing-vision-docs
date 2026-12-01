@@ -1,28 +1,23 @@
-# Behavioral Analysis Methodology
+# Scientific Methodology
 
-## Body segmentation
+## Segmentation
 
-The documented model uses a U-Net with a ResNet18 encoder to estimate a binary mask of the central body region. This target is not a full pose or skeletal representation of the animal.
+The documented model uses a U-Net with a ResNet18 encoder to estimate a binary mask of the mouse body core. The target is not necessarily the entire animal silhouette.
 
 ## Temporal measurements
 
-Centroid velocity is calculated from the displacement of the estimated mask centroid divided by the elapsed time between valid measurements. It is expressed in pixels per second, so it depends on video scale and resolution.
+Centroid velocity is the displacement of the mask centroid divided by elapsed time between valid measurements, expressed in pixels per second. Mask variation is defined as one minus intersection over union between successive masks.
 
-Mask variation is defined as:
-
-```text
-Mask variation = 1 - IoU(previous mask, current mask)
-```
-
-IoU is the intersection area divided by the union area of the two masks. This temporal overlap measurement is different from IoU calculated against manual reference annotations for segmentation evaluation.
-
-The documented workflow applies temporal smoothing before movement classification.
+Temporal smoothing is applied to support movement measurement. The displayed mask and the representation used for temporal calculations are distinct.
 
 ## Episode detection
 
-Candidate immobility requires both low centroid movement and low mask variation. Sustained candidate intervals are classified computationally as freezing episodes after a minimum-duration criterion. Shorter candidates are not counted as confirmed episodes. Invalid observations can interrupt episode continuity.
+Candidate immobility is identified when the available movement measures satisfy configured criteria. Sustained candidate intervals meeting the minimum duration are classified as computational freezing episodes; shorter candidates are not counted as confirmed episodes. Invalid measurements are handled separately and can interrupt continuity.
 
-The criteria are configurable research parameters, not independently validated behavioral thresholds. Numerical settings and unpublished results remain private.
+The configured thresholds are not presented as externally validated behavioral criteria. Pixel-based velocity depends on image scale and acquisition conditions.
 
+## Interpretation
+
+Behavioral freezing is an experimental construct requiring appropriate observation protocols. Low measured movement alone does not establish expert-confirmed freezing. The system is intended to support research review, not replace validated behavioral assessment.
 
 [Back to project overview](../README.md)
